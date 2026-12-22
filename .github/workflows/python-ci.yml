@@ -1,0 +1,35 @@
+name: Python Application CI
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Run Python Application and Tests
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python version
+        run: python --version
+
+      - name: Run Python application
+        run: python main.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -v
+
+      - name: Display success message
+        run: echo "Python CI workflow completed successfully!"
